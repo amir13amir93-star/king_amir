@@ -1,6 +1,6 @@
 /* KING AMIR — نسخه بازطراحی‌شده؛ بدون سرور، مناسب GitHub Pages */
 const GAME_LIST = [
- ['🐍','مار نوکیا','با کلیدهای جهت‌دار یا دکمه‌های لمسی حرکت کن.'],['🧠','اطلاعات عمومی','به پرسش‌های چهارگزینه‌ای پاسخ بده.'],['⭕','دوز','با دوستت بازی کن.'],['✊','سنگ، کاغذ، قیچی','بهترین از پنج دور.'],['🔢','حدس عدد','عدد پنهان را در کمترین تلاش پیدا کن.'],['🧩','بازی حافظه','جفت کارت‌های مشابه را پیدا کن.'],['💣','مین‌یاب','خانه‌های امن را باز کن؛ پرچم‌گذاری هم داری.'],['⚡','تست سرعت واکنش','به محض سبز شدن صفحه واکنش نشان بده.'],['♟️','شطرنج','قوانین قانونی با کتابخانه chess.js؛ نیازمند اینترنت.'],['🔢','سودوکو','جدول معتبر را حل کن و پاسخ‌ها را بررسی کن.'],['⭕','دوز پیشرفته','صفحه ۵×۵؛ پنج مهره در یک ردیف برنده است.'],['🧩','پازل تصویری','کاشی‌ها را مرتب کن؛ هر چیدمان قابل حل است.'],['🎲','منچ','منچ نوبتی ۲ تا ۴ نفره با مسیر و قوانین پایه.'],['🌍','حدس پرچم کشورها','پرچم کشور را درست تشخیص بده.'],['❓','کوییز','سؤالات دسته‌بندی‌شده؛ بانک فعلی محدود است.'],['➗','مسابقه ریاضی','در ۱۰ سؤال سریع امتیاز بگیر.'],['👀','پیدا کردن تفاوت تصاویر','تفاوت‌های هر مرحله را پیدا کن.'],['✊','سنگ، کاغذ، قیچی پیشرفته','پنج حرکت و قوانین چرخه‌ای.'],['🎯','دقت و تمرکز','عدد هدف را از میان گزینه‌ها پیدا کن.'],['🔴','چهار در یک ردیف','چهار مهره را افقی، عمودی یا مورب ردیف کن.']
+ ['🐍','مار نوکیا','با کلیدهای جهت‌دار یا دکمه‌های لمسی حرکت کن.'],['🧠','اطلاعات عمومی','به پرسش‌های چهارگزینه‌ای پاسخ بده.'],['⭕','دوز','با دوستت بازی کن.'],['✊','سنگ، کاغذ، قیچی','بهترین از پنج دور.'],['🔢','حدس عدد','عدد پنهان را در کمترین تلاش پیدا کن.'],['🧩','بازی حافظه','جفت کارت‌های مشابه را پیدا کن.'],['💣','مین‌یاب','خانه‌های امن را باز کن؛ پرچم‌گذاری هم داری.'],['⚡','تست سرعت واکنش','به محض سبز شدن صفحه واکنش نشان بده.'],['♟️','شطرنج','قوانین قانونی با کتابخانه chess.js؛ نیازمند اینترنت.'],['🔢','سودوکو','جدول معتبر را حل کن و پاسخ‌ها را بررسی کن.'],['⭕','دوز پیشرفته','صفحه ۵×۵؛ پنج مهره در یک ردیف برنده است.'],['🧩','پازل تصویری','کاشی‌ها را مرتب کن؛ هر چیدمان قابل حل است.'],['🎲','منچ','منچ نوبتی ۲ تا ۴ نفره با مسیر و قوانین پایه.'],['🌍','حدس پرچم کشورها','پرچم کشور را درست تشخیص بده.'],['❓','کوییز','هر دور ۳ سؤال تازه، زمان‌دار و نمره از ۱۰.'],['➗','مسابقه ریاضی','در ۱۰ سؤال سریع امتیاز بگیر.'],['👀','پیدا کردن تفاوت تصاویر','تفاوت‌های هر مرحله را پیدا کن.'],['✊','سنگ، کاغذ، قیچی پیشرفته','پنج حرکت و قوانین چرخه‌ای.'],['🎯','دقت و تمرکز','عدد هدف را از میان گزینه‌ها پیدا کن.'],['🔴','چهار در یک ردیف','چهار مهره را افقی، عمودی یا مورب ردیف کن.']
 ];
 const $ = s => document.querySelector(s), area = $('#gameArea');
 let cleanup = null;
@@ -42,12 +42,30 @@ const HARD_Q=[
 ['کدام عنصر عدد اتمی ۲۶ دارد؟',['مس','آهن','نقره','روی'],1,'علم']
 ];
 function quizRun(pool,title){
- let q=shuffle([...pool]).slice(0,Math.min(10,pool.length)),i=0,score=0,timer=null,remaining=10,locked=false;
- function finish(){clearInterval(timer);area.innerHTML=`<h2>پایان بازی!</h2><div class="big">${score} از ${q.length}</div><p>رکورد: ${saveBest('quiz_hard',score)}</p>`;button('دوباره بازی کن',()=>quizRun(pool,title));}
- function show(){if(i>=q.length){finish();return;}clearInterval(timer);remaining=10;locked=false;const item=q[i];area.innerHTML=`<p class="muted">${title} — سؤال ${i+1} از ${q.length} | امتیاز ${score}</p><div class="status" id="quizClock">⏱ ۱۰ ثانیه</div><div class="timer-track"><div id="quizBar" class="timer-fill"></div></div><h3>${item[0]}</h3>`;
- item[1].forEach((a,j)=>button(a,()=>answer(j),'quizopt'));
- function answer(j){if(locked)return;locked=true;clearInterval(timer);if(j===item[2])score++;i++;setTimeout(show,350);}
- timer=setInterval(()=>{remaining--;const c=$('#quizClock'),bar=$('#quizBar');if(c)c.textContent=`⏱ ${remaining} ثانیه`;if(bar)bar.style.width=(remaining*10)+'%';if(remaining<=0)answer(-1);},1000);
+ // هر نوبت دقیقاً سه سؤال؛ تا جای ممکن از سؤال‌های نوبت‌های اخیر استفاده نمی‌شود.
+ const recentKey='ka_recent_quiz_questions';
+ let recent=[];try{recent=JSON.parse(localStorage.getItem(recentKey)||'[]')}catch(e){recent=[]}
+ const fresh=pool.filter(item=>!recent.includes(item[0]));
+ const source=fresh.length>=3?fresh:pool;
+ const q=shuffle([...source]).slice(0,Math.min(3,pool.length));
+ let i=0,score=0,timer=null,remaining=10,locked=false;
+ function rating(n){return [0,3,7,10][n]||0;}
+ function finish(){
+  clearInterval(timer);
+  const grade=rating(score);
+  let updated=[...recent,...q.map(x=>x[0])];
+  // نگهداری ۹ سؤال آخر برای جلوگیری از تکرار پشت‌سرهم
+  try{localStorage.setItem(recentKey,JSON.stringify(updated.slice(-9)));}catch(e){}
+  area.innerHTML=`<h2>آزمون تمام شد!</h2><div class="big">${score} از ۳</div><h2>نمره شما: ${grade} از ۱۰</h2><p>${score===3?'عالی بود! هر سه سؤال را درست جواب دادی.':score===2?'آفرین! فقط یک سؤال را از دست دادی.':score===1?'بد نیست؛ دفعه بعد بهتر می‌شی.':'این بار موفق نشدی؛ دوباره تلاش کن!'}</p><p>هر بار شروع مجدد بزنی، مجموعه سؤال تازه‌ای انتخاب می‌شود.</p><p>بهترین نمره: ${saveBest('quiz_grade',grade)} از ۱۰</p>`;
+  button('شروع آزمون جدید با سؤال‌های تازه',()=>quizRun(pool,title));
+ }
+ function show(){
+  if(i>=q.length){finish();return;}
+  clearInterval(timer);remaining=10;locked=false;const item=q[i];
+  area.innerHTML=`<p class="muted">${title} — سؤال ${i+1} از ۳ | پاسخ درست: ${score}</p><div class="status" id="quizClock">⏱ ۱۰ ثانیه</div><div class="timer-track"><div id="quizBar" class="timer-fill"></div></div><h3>${item[0]}</h3>`;
+  item[1].forEach((a,j)=>button(a,()=>answer(j),'quizopt'));
+  function answer(j){if(locked)return;locked=true;clearInterval(timer);if(j===item[2])score++;else if(j!==-1){const msg=el('p',{class:'status',text:'پاسخ درست: '+item[1][item[2]]});}i++;setTimeout(show,650);}
+  timer=setInterval(()=>{remaining--;const c=$('#quizClock'),bar=$('#quizBar');if(c)c.textContent=`⏱ ${remaining} ثانیه`;if(bar)bar.style.width=(remaining*10)+'%';if(remaining<=0)answer(-1);},1000);
  }
  show();
 }
