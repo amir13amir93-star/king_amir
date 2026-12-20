@@ -1,6 +1,6 @@
 /* KING AMIR Adventure — standalone platform game for game slot 8 */
 function platformer(){
- const KEY='kingAmirAdventureProgressV1';
+ const KEY='kingAmirMushroomProgressV1';
  let saved={unlocked:1,coins:0,completed:[]};
  try{saved={...saved,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
  saved.unlocked=Math.max(1,Number(saved.unlocked)||1);saved.coins=Number(saved.coins)||0;
@@ -13,10 +13,10 @@ function platformer(){
  function keyUp(e){keys[e.key.toLowerCase()]=false;if(e.key===' '||e.key==='ArrowUp'||e.key.toLowerCase()==='w')touch.jump=false}
  function clearKeys(){keys={};touch={left:false,right:false,jump:false}}
  window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);window.addEventListener('blur',clearKeys);
- function shell(){stop();window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);window.addEventListener('blur',clearKeys);area.innerHTML=`<div class="ka-wrap"><div class="ka-top"><div><b>👑 ماجراجویی کینگ امیر</b><small>فصل ${season(saved.unlocked)} · مرحله ${stage(saved.unlocked)}</small></div><div class="ka-bank">🪙 ${saved.coins}</div></div><div class="ka-screen" id="kaScreen"></div><p class="ka-tip">حرکت: دکمه‌های پایین یا کلیدهای ← → | پرش: دکمه پرش یا فاصله</p><div class="ka-controls"><div><button data-key="left">◀</button><button data-key="right">▶</button></div><button class="ka-jump" data-key="jump">پرش ⬆</button></div></div>`;
+ function shell(){stop();window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);window.addEventListener('blur',clearKeys);area.innerHTML=`<div class="ka-wrap"><div class="ka-top"><div><b>👑 بازی قارچی KING AMIR</b><small>فصل ${season(saved.unlocked)} · مرحله ${stage(saved.unlocked)}</small></div><div class="ka-bank">🪙 ${saved.coins}</div></div><div class="ka-screen" id="kaScreen"></div><p class="ka-tip">حرکت: دکمه‌های پایین یا کلیدهای ← → | پرش: دکمه پرش یا فاصله</p><div class="ka-controls"><div><button data-key="left">◀</button><button data-key="right">▶</button></div><button class="ka-jump" data-key="jump">پرش ⬆</button></div></div>`;
  area.querySelectorAll('[data-key]').forEach(b=>{let k=b.dataset.key;['pointerdown','touchstart','mousedown'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault();touch[k]=true}));['pointerup','pointerleave','pointercancel','touchend','touchcancel','mouseup'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault();touch[k]=false}))});showMenu();}
  function showMenu(){menuMode=true;const el=$('#kaScreen');let max=saved.unlocked;let start=Math.max(1,max-19);let buttons='';for(let n=start;n<=max;n++)buttons+=`<button class="ka-level" data-level="${n}">${n}${saved.completed.includes(n)?' ✓':''}</button>`;
- el.innerHTML=`<div class="ka-menu"><div class="ka-logo">🌄</div><h2>ماجراجویی کینگ امیر</h2><p>از جنگل‌های اسرارآمیز عبور کن، سکه جمع کن و به پرچم پایان برس!</p><div class="ka-stats">❤️ سه جان در هر مرحله　 🪙 ${saved.coins} سکه　 🔓 تا مرحله ${max}</div><h3>مرحله‌های باز</h3><div class="ka-levels">${buttons}</div><button class="ka-start" id="kaStart">شروع مرحله ${max}</button><small>هر فصل ۱۰۰ مرحله دارد؛ مرحله بعد پس از پیروزی باز می‌شود.</small></div>`;
+ el.innerHTML=`<div class="ka-menu"><div class="ka-logo">🌄</div><h2>بازی قارچی KING AMIR</h2><p>از جنگل‌های اسرارآمیز عبور کن، سکه جمع کن و به پرچم پایان برس!</p><div class="ka-stats">❤️ سه جان در هر مرحله　 🪙 ${saved.coins} سکه　 🔓 تا مرحله ${max}</div><h3>مرحله‌های باز</h3><div class="ka-levels">${buttons}</div><button class="ka-start" id="kaStart">شروع مرحله ${max}</button><small>هر فصل ۱۰۰ مرحله دارد؛ مرحله بعد پس از پیروزی باز می‌شود.</small></div>`;
  el.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>startLevel(Number(b.dataset.level)));$('#kaStart').onclick=()=>startLevel(saved.unlocked);}
  function makeLevel(n){let s=stage(n),seasonNo=season(n),difficulty=Math.min(8,Math.floor((n-1)/12));let length=1900+difficulty*150;let plats=[{x:0,y:355,w:520,h:80},{x:590,y:355,w:440,h:80},{x:1100,y:355,w:length-1100,h:80}];
  for(let x=360,i=0;x<length-220;x+=230+Math.min(55,difficulty*6),i++){let y=270-((i+difficulty)%3)*42;plats.push({x:x,y,w:105+(i%2)*25,h:18})}
