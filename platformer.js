@@ -7,7 +7,8 @@ function platformer(){
  let raf=0,keys={},touch={left:false,right:false,jump:false},world=null,player=null,camera=0,life=3,level=1,score=0,ended=false,invuln=0,shield=0,menuMode=true,last=0;
  const season=n=>Math.floor((n-1)/100)+1, stage=n=>(n-1)%100+1;
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
- const stop=()=>{cancelAnimationFrame(raf);window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',clearKeys)};
+ const stop=()=>{cancelAnimationFrame(raf);raf=0;window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',clearKeys)};
+ window.stopKingAmirAdventure=stop;
  function keyDown(e){if(['ArrowLeft','ArrowRight','ArrowUp',' ','a','d','w'].includes(e.key)){e.preventDefault();}keys[e.key.toLowerCase()]=true;if(e.key===' '||e.key==='ArrowUp'||e.key.toLowerCase()==='w')touch.jump=true}
  function keyUp(e){keys[e.key.toLowerCase()]=false;if(e.key===' '||e.key==='ArrowUp'||e.key.toLowerCase()==='w')touch.jump=false}
  function clearKeys(){keys={};touch={left:false,right:false,jump:false}}
@@ -24,7 +25,7 @@ function platformer(){
  let spikes=[];for(let x=520;x<length-240;x+=530-Math.min(100,difficulty*8))spikes.push({x,y:337,w:35,h:18});
  let items=[];if(n%3===0)items.push({x:Math.floor(length*.48),y:215,got:false,type:'shield'});if(n%5===0)items.push({x:Math.floor(length*.68),y:205,got:false,type:'heart'});
  return {length,plats,coins,enemies,spikes,items,goal:{x:length-110,y:275},boss:n%100===0?{x:length-320,y:285,hp:3,dir:1}:null,seasonNo,s};}
- function startLevel(n){if(n>saved.unlocked)return;level=n;life=3;score=0;camera=0;invuln=0;shield=0;ended=false;world=makeLevel(n);player={x:55,y:285,w:28,h:42,vx:0,vy:0,on:false,face:1};menuMode=false;drawGame();last=performance.now();raf=requestAnimationFrame(loop);}
+ function startLevel(n){if(!Number.isInteger(n)||n<1||n>saved.unlocked)return;level=n;life=3;score=0;camera=0;invuln=0;shield=0;ended=false;world=makeLevel(n);player={x:55,y:285,w:28,h:42,vx:0,vy:0,on:false,face:1};menuMode=false;drawGame();last=performance.now();raf=requestAnimationFrame(loop);}
  function drawGame(){let el=$('#kaScreen');el.innerHTML=`<canvas id="kaCanvas" width="900" height="420" aria-label="بازی ماجراجویی دوبعدی"></canvas><div class="ka-hud"><span id="kaLife">❤️❤️❤️</span><span id="kaScore">🪙 0</span><span>فصل ${season(level)} · مرحله ${stage(level)}</span></div><div class="ka-message" id="kaMessage">به سمت پرچم حرکت کن!</div>`;}
  function hit(){if(invuln>0)return;if(shield>0){shield=0;invuln=1.1;return}life--;invuln=1.4;if(life<=0){ended=true;showEnd(false)}else{player.x=Math.max(35,player.x-100);player.y=230;player.vx=0;player.vy=0;$('#kaLife').textContent='❤️'.repeat(life)+'🖤'.repeat(3-life)}}
  function showEnd(win){cancelAnimationFrame(raf);ended=true;let el=$('#kaScreen');if(win){if(!saved.completed.includes(level))saved.completed.push(level);saved.unlocked=Math.max(saved.unlocked,level+1);saved.coins+=score;save();}
@@ -36,9 +37,9 @@ function platformer(){
  if(p.y>470){hit();if(ended)return}
  for(let c of world.coins)if(!c.got&&Math.abs((p.x+p.w/2)-c.x)<24&&Math.abs((p.y+p.h/2)-c.y)<30){c.got=true;score++}
  for(let it of world.items)if(!it.got&&Math.abs((p.x+p.w/2)-it.x)<27&&Math.abs((p.y+p.h/2)-it.y)<30){it.got=true;if(it.type==='shield')shield=1;else life=Math.min(3,life+1);$('#kaLife').textContent='❤️'.repeat(life)}
- for(let e of world.enemies)if(e.alive){e.x+=e.v*e.dir*dt;if(e.x<e.min||e.x>e.max)e.dir*=-1;if(p.x+p.w>e.x&&p.x<e.x+30&&p.y+p.h>e.y&&p.y<e.y+30){if(p.vy>80&&p.y+p.h<e.y+20){e.alive=false;p.vy=-330;score+=2}else hit()}}
- for(let s of world.spikes)if(p.x+p.w>s.x&&p.x<s.x+s.w&&p.y+p.h>s.y&&p.y<s.y+s.h)hit();
- if(world.boss){let b=world.boss;b.x+=b.dir*55*dt;if(b.x<world.length-410||b.x>world.length-245)b.dir*=-1;if(p.x+p.w>b.x&&p.x<b.x+58&&p.y+p.h>b.y&&p.y<b.y+65){if(p.vy>80&&p.y+p.h<b.y+22){b.hp--;p.vy=-380;if(b.hp<=0)world.boss=null}else hit()}}
+ for(let e of world.enemies)if(e.alive){e.x+=e.v*e.dir*dt;if(e.x<e.min||e.x>e.max)e.dir*=-1;if(p.x+p.w>e.x&&p.x<e.x+30&&p.y+p.h>e.y&&p.y<e.y+30){if(p.vy>80&&p.y+p.h<e.y+20){e.alive=false;p.vy=-330;score+=2}else hit();if(ended)return}}
+ for(let s of world.spikes)if(p.x+p.w>s.x&&p.x<s.x+s.w&&p.y+p.h>s.y&&p.y<s.y+s.h){hit();if(ended)return}
+ if(world.boss){let b=world.boss;b.x+=b.dir*55*dt;if(b.x<world.length-410||b.x>world.length-245)b.dir*=-1;if(p.x+p.w>b.x&&p.x<b.x+58&&p.y+p.h>b.y&&p.y<b.y+65){if(p.vy>80&&p.y+p.h<b.y+22){b.hp--;p.vy=-380;if(b.hp<=0)world.boss=null}else hit();if(ended)return}}
  if(invuln>0)invuln-=dt;camera=Math.max(0,Math.min(world.length-900,p.x-300));$('#kaScore').textContent='🪙 '+score;if(p.x>world.goal.x&&(!world.boss||world.boss.hp<=0)){showEnd(true)}}
  function render(){let c=$('#kaCanvas');if(!c)return;let g=c.getContext('2d');g.clearRect(0,0,900,420);let grad=g.createLinearGradient(0,0,0,420);grad.addColorStop(0,'#73c8e8');grad.addColorStop(1,'#e1f4d0');g.fillStyle=grad;g.fillRect(0,0,900,420);g.save();g.translate(-camera,0);
  for(let i=0;i<9;i++){g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(camera+i*160+45,75+(i%3)*24,22,0,7);g.arc(camera+i*160+70,72+(i%3)*24,28,0,7);g.fill()}

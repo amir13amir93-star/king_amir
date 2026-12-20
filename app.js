@@ -3,8 +3,8 @@ const names=[
 const $=s=>document.querySelector(s), games=$("#games"), area=$("#gameArea");
 function renderCards(filter=""){games.innerHTML="";let list=names.filter(x=>x[1].includes(filter));$("#count").textContent=list.length+" بازی";list.forEach(([e,n],i)=>{let b=document.createElement("button");b.className="card";b.innerHTML=`<span class="emoji">${e}</span><strong>${n}</strong>`;b.onclick=()=>openGame(i);games.append(b)})}
 $("#search").oninput=e=>renderCards(e.target.value.trim());
-$("#back").onclick=()=>{$("#play").hidden=true;$("#home").hidden=false};
-function openGame(i){$("#home").hidden=true;$("#play").hidden=false;$("#gameTitle").textContent=names[i][1];$("#gameHelp").textContent="بازی کن و رکورد خودت رو بهتر کن!";area.innerHTML="";({0:snake,1:trivia,2:tictactoe,3:rps,4:guess,5:memory,6:mines,7:platformer,8:chess,9:sudoku,10:advancedTic,11:puzzle,12:ludo,13:flags,14:quiz,15:mathrace,16:difference,17:advancedRps,18:focus,19:connect4}[i])()}
+$("#back").onclick=()=>{window.stopKingAmirAdventure?.();$("#play").hidden=true;$("#home").hidden=false};
+function openGame(i){window.stopKingAmirAdventure?.();$("#home").hidden=true;$("#play").hidden=false;$("#gameTitle").textContent=names[i][1];$("#gameHelp").textContent="بازی کن و رکورد خودت رو بهتر کن!";area.innerHTML="";({0:snake,1:trivia,2:tictactoe,3:rps,4:guess,5:memory,6:mines,7:platformer,8:chess,9:sudoku,10:advancedTic,11:puzzle,12:ludo,13:flags,14:quiz,15:mathrace,16:difference,17:advancedRps,18:focus,19:connect4}[i])()}
 function btn(t,fn,cls=""){let b=document.createElement("button");b.textContent=t;if(cls)b.className=cls;b.onclick=fn;area.append(b);return b}
 function msg(t){let p=document.createElement("p");p.className="status";p.textContent=t;area.append(p);return p}
 function trivia(){let qs=[["بزرگ‌ترین سیاره منظومه شمسی؟",["مریخ","مشتری","زمین"],1],["پایتخت آلمان؟",["برلین","مونیخ","هامبورگ"],0],["آب در چند درجه سانتی‌گراد یخ می‌زند؟",["۰","۱۰","۱۰۰"],0],["نویسنده شاهنامه؟",["حافظ","فردوسی","سعدی"],1]];quizEngine(qs)}
