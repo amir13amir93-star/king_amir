@@ -1,20 +1,47 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10172b"><meta name="description" content="کینگ امیر؛ مجموعه بازی‌های رایگان و سرگرم‌کننده">
-<title>کینگ امیر | بازی‌های رایگان</title><link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>فرار از پزشکیان | KING AMIR #31</title>
+<link rel="icon" href="assets/cover.svg" type="image/svg+xml">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d18;color:#fff;font-family:Vazirmatn,Tahoma,sans-serif}
+#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+.panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#07101ddd,#111827eF);padding:18px;z-index:5}
+.card{max-width:620px;width:100%;text-align:center;background:#101b2beF;border:1px solid #53677d;border-radius:22px;padding:22px;box-shadow:0 20px 70px #0009}
+.card img{width:min(100%,440px);border-radius:16px;border:1px solid #64748b}
+h1{margin:12px 0 8px;font-size:clamp(25px,5vw,42px);color:#ffd166}
+p{line-height:1.9;color:#e5edf7}
+button{font:700 16px Vazirmatn,Tahoma;border:0;border-radius:13px;padding:12px 22px;background:#f59e0b;color:#171717;cursor:pointer;margin:5px}
+button.secondary{background:#334155;color:#fff}
+#hud{position:absolute;inset:12px 12px auto;display:none;pointer-events:none;z-index:2;text-shadow:0 2px 5px #000}
+#score{font-weight:800;font-size:18px;background:#07101dbb;border-radius:12px;padding:8px 13px;display:inline-block}
+#message{position:absolute;top:58px;left:50%;transform:translateX(-50%);background:#07101ddd;padding:8px 14px;border-radius:10px;white-space:nowrap;max-width:90%;font-size:14px}
+#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:20px;color:white}
+#interact{position:absolute;right:22px;bottom:28px;pointer-events:auto;display:none}
+#movePad{position:absolute;left:18px;bottom:20px;width:120px;height:120px;border-radius:50%;background:#ffffff24;border:2px solid #ffffff66;display:none;touch-action:none}
+#knob{position:absolute;width:48px;height:48px;border-radius:50%;background:#fbbf24cc;left:34px;top:34px}
+#lookHint{position:absolute;right:14px;bottom:150px;font-size:12px;color:#dbeafe;background:#07101dbb;padding:7px 10px;border-radius:9px}
+#end{display:none}
+@media(min-width:800px){#movePad{display:none!important}}
+</style>
 </head>
 <body>
-<header><div class="brand">👑 کینگ امیر</div><div class="tagline">دنیای بازی‌های رایگان</div></header>
-<main>
-<section id="home">
-<div class="hero"><h1>به دنیای کینگ امیر خوش اومدی!</h1><p>از میان ۳۰ بازی متنوع انتخاب کن؛ بدون ثبت‌نام و رایگان.</p></div>
-<div class="toolbar"><input id="search" placeholder="جست‌وجوی بازی..." aria-label="جست‌وجوی بازی"><span id="count">۳۰ بازی</span></div>
-<div id="games" class="grid"></div>
-</section>
-<section id="play" hidden><button id="back" class="back">← برگشت به بازی‌ها</button><div class="game-head"><h2 id="gameTitle"></h2><p id="gameHelp"></p></div><div id="gameArea" class="game-area"></div></section>
-</main><footer>© کینگ امیر — بازی برای همه</footer>
-<script src="app.js"></script>
-<script src="platformer.js"></script>
+<div id="game"></div>
+<div id="hud"><span id="score">امتیاز: ۰</span><div id="message">بخاری را پیدا کن.</div><div id="cross">+</div><div id="lookHint">حرکت: WASD | نگاه: ماوس | تعامل: E</div><button id="interact">✋ تعامل</button></div>
+<div id="movePad"><div id="knob"></div></div>
+<div id="start" class="panel"><div class="card">
+<img src="assets/cover.svg" alt="کاور بازی فرار از پزشکیان">
+<h1>فرار از پزشکیان</h1>
+<p>باید بخاری را روشن کنی، کلید را پیدا کنی و از خانه خارج شوی! مراقب تعقیب‌کننده باش و امتیازت را بالا ببر.</p>
+<p style="font-size:13px;color:#a9bdd3">نسخه مستقل آزمایشی بازی شماره ۳۱ سایت KING AMIR</p>
+<button id="startBtn">شروع بازی</button>
+</div></div>
+<div id="end" class="panel"><div class="card"><h1 id="endTitle">پایان بازی</h1><p id="endText"></p><button id="restartBtn">شروع مجدد</button></div></div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+</script>
+<script type="module" src="game.js"></script>
 </body></html>
